@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#C23033">
+<title>Informe UX/UI · Diario Oficial El Peruano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--rojo:#C23033;--rojo-osc:#9E2427;--rojo-suave:#FBEEEE;--tinta:#303030;--texto:#3A3A3A;--gris:#646464;--linea:#D9D9D9;--papel:#EDEDED;--verde:#2E6B3A;--verde-suave:#EEF6EF}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:Lato,Arial,sans-serif;font-size:16.5px;line-height:1.65;color:var(--texto);background:var(--papel);overflow-x:hidden}
+img{max-width:100%;display:block;height:auto}
+a{color:var(--rojo)}
+:focus-visible{outline:3px solid #1F5FBF;outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+code{background:#EDEAE6;border-radius:4px;padding:1px 5px;font-size:.9em;overflow-wrap:anywhere}
+
+/* Portada */
+.cover{background:#fff;border-bottom:6px solid var(--rojo)}
+.cover .wrap{padding-top:30px;padding-bottom:26px}
+.eyebrow{font-size:12.5px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:var(--rojo);margin:0}
+h1{font-size:29px;line-height:1.2;color:var(--tinta);margin:8px 0 10px}
+.meta{color:var(--gris);font-size:14.5px;margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:4px;font-weight:700;text-decoration:none;background:var(--rojo);color:#fff}
+.btn:hover{background:var(--rojo-osc);color:#fff}
+.btn.sec{background:#fff;color:var(--tinta);border:1.5px solid #C4C4C4}
+.toc{position:sticky;top:0;z-index:10;background:rgba(246,244,241,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--linea)}
+.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+.toc .wrap::-webkit-scrollbar{display:none}
+.toc a{flex:none;font-size:13.5px;font-weight:700;color:var(--tinta);text-decoration:none;border:1px solid #D7D2CC;background:#fff;border-radius:999px;padding:6px 12px;min-height:36px;display:inline-flex;align-items:center}
+.toc a:hover{border-color:var(--rojo);color:var(--rojo)}
+
+h2{font-size:23px;line-height:1.25;color:var(--tinta);margin:48px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--tinta);display:flex;gap:10px;align-items:center;scroll-margin-top:64px}
+h2 .n{background:var(--rojo);color:#fff;font-size:14px;border-radius:6px;padding:2px 9px;flex:none}
+h3{font-size:18px;color:var(--tinta);margin:28px 0 8px}
+.lead{font-size:18px;color:var(--tinta)}
+ul,ol{padding-left:22px}
+li{margin:5px 0}
+
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.kpi{background:#fff;border:1px solid var(--linea);border-top:4px solid var(--rojo);border-radius:4px;padding:14px}
+.kpi b{display:block;font-size:26px;color:var(--tinta);line-height:1.1;font-weight:900}
+.kpi span{font-size:14px;color:var(--gris);line-height:1.4;display:block;margin-top:4px}
+
+.top3{display:grid;gap:10px;margin:16px 0;counter-reset:t}
+.top3 div{background:#fff;border:1px solid var(--linea);border-radius:4px;padding:14px 16px 14px 56px;position:relative}
+.top3 div::before{counter-increment:t;content:counter(t);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--rojo);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+.top3 b{color:var(--tinta)}
+
+/* Antes / después */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}
+.ba.wide{grid-template-columns:1fr}
+figure{margin:0;background:#fff;border:1px solid var(--linea);border-radius:4px;padding:8px;min-width:0}
+figure a{display:block;border-radius:6px;overflow:hidden;border:1px solid var(--linea)}
+figcaption{font-size:13.5px;color:var(--gris);padding:8px 2px 2px;line-height:1.4}
+.tag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;border-radius:4px;padding:2px 7px;margin-bottom:6px}
+.tag.antes{background:#E3E0DC;color:#444}
+.tag.despues{background:var(--rojo);color:#fff}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.note{font-size:14.5px;color:var(--gris)}
+
+/* Hallazgos */
+.f{background:#fff;border:1px solid var(--linea);border-radius:4px;padding:14px 16px;margin:10px 0}
+.f h4{margin:0 0 4px;font-size:16.5px;color:var(--tinta);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;line-height:1.35}
+.f .id{font-size:12px;font-weight:900;color:var(--gris);flex:none}
+.f p{margin:4px 0 0}
+.f .sol{font-size:15px;color:var(--verde);background:var(--verde-suave);border-radius:6px;padding:7px 10px;margin-top:8px}
+.sev{font-size:11px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;border-radius:4px;padding:2px 7px;flex:none}
+.alta{background:var(--rojo);color:#fff}.media{background:#F4C430;color:#3A2A00}.baja{background:#DADADA;color:#333}
+
+/* Matriz */
+.matrix{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.q{border-radius:4px;padding:12px 14px;min-height:150px;border:1px solid var(--linea);background:#fff}
+.q h4{margin:0 0 2px;font-size:15.5px;color:var(--tinta)}
+.q p{margin:0 0 8px;font-size:12.5px;color:var(--gris);text-transform:uppercase;letter-spacing:.5px;font-weight:700}
+.q ul{list-style:none;padding:0;margin:0;font-size:14px}
+.q li{margin:4px 0;line-height:1.35}
+.q li b{color:var(--rojo)}
+.q.qw{background:var(--rojo-suave);border-color:#F0CFCF}
+.axis{font-size:12.5px;color:var(--gris);text-align:center;margin-top:-4px}
+
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--linea);font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{background:var(--papel);font-size:12.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--gris)}
+.tw{border-radius:4px;overflow:hidden;border:1px solid var(--linea)}
+.tw table{border:0}
+
+/* Hoja de ruta */
+.road{display:grid;gap:12px;margin:14px 0}
+.ph{background:#fff;border:1px solid var(--linea);border-left:6px solid var(--rojo);border-radius:4px;padding:14px 16px}
+.ph:nth-child(2){border-left-color:#D9686A}.ph:nth-child(3){border-left-color:#E9A9AA}
+.ph h4{margin:0;font-size:17px;color:var(--tinta)}
+.ph .when{font-size:13.5px;font-weight:700;color:var(--rojo);margin:0 0 6px}
+.ph ul{margin:6px 0 0;font-size:15px}
+
+/* Guía de estilo */
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.s{background:#fff;border:1px solid var(--linea);border-radius:4px;overflow:hidden;font-size:14px}
+.s i{display:block;height:58px}
+.s div{padding:8px 10px;line-height:1.35}
+.s b{color:var(--tinta);display:block}
+.s span{color:var(--gris);display:block}
+.type{background:#fff;border:1px solid var(--linea);border-radius:4px;padding:6px 16px}
+.type p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0;padding:10px 0;border-bottom:1px solid var(--linea)}
+.type p:last-child{border-bottom:0}
+.type small{color:var(--gris);font-size:12.5px;white-space:nowrap}
+.comp{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border:1px solid var(--linea);border-radius:4px;padding:16px;margin-top:10px}
+.c-btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:4px;font-weight:700;background:var(--rojo);color:#fff;font-size:15px}
+.c-btn2{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:4px;font-weight:700;background:#fff;color:var(--tinta);border:1.5px solid #C4C4C4;font-size:15px}
+.c-chip{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid #D7D2CC;background:#fff;font-size:14px}
+.c-chip.on{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.c-grp{background:var(--rojo);color:#fff;font-size:12.5px;font-weight:900;letter-spacing:1px;text-transform:uppercase;padding:8px 14px;border-radius:8px}
+.c-norma{flex:1 1 260px;border-left:3px solid var(--linea);padding-left:12px}
+.c-norma .s1{font-size:12px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;color:var(--rojo)}
+.c-norma .s2{font-weight:700;color:var(--tinta)}
+.c-norma .s3{font-size:15px}
+
+.check{list-style:none;padding:0}
+.check li{padding-left:28px;position:relative}
+.check li::before{content:"✓";position:absolute;left:4px;color:var(--verde);font-weight:900}
+.limits{background:#FFF7E0;border:1px solid #EED89A;border-radius:4px;padding:14px 16px;color:#5C4500;font-size:15px}
+.limits ul{margin:6px 0 0}
+footer{color:var(--gris);font-size:14px;padding:36px 0 60px}
+
+@media (max-width:600px){
+  table.stack thead{display:none}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
+  table.stack tr{border-bottom:1px solid var(--linea);padding:8px 0}
+  table.stack td{border:0;padding:3px 12px}
+  table.stack td::before{content:attr(data-l);display:block;font-size:11.5px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;color:var(--gris)}
+}
+@media (min-width:700px){
+  h1{font-size:38px}
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .ba.wide{grid-template-columns:1fr 1fr}
+  .gal{grid-template-columns:repeat(4,1fr)}
+  .sw{grid-template-columns:repeat(3,1fr)}
+  .road{grid-template-columns:repeat(3,1fr)}
+}
+@media print{.toc,.btns{display:none}body{background:#fff}h2{break-after:avoid}figure,.f,.ph{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="cover"><div class="wrap">
+  <p class="eyebrow">Informe de análisis y propuesta UX/UI · Versión 2</p>
+  <h1>Rediseño del portal del Diario Oficial El Peruano</h1>
+  <p class="meta">diariooficial.elperuano.pe · Revisión del 30 de noviembre de 2026 · Escritorio (1280–1366 px), tablet (768 px) y celular (375 y 320 px)</p>
+  <div class="btns"><a class="btn" href="index.html">Abrir el prototipo</a><a class="btn sec" href="https://diariooficial.elperuano.pe/home">Ver el portal actual</a></div>
+</div></header>
+
+<nav class="toc" aria-label="Contenido del informe"><div class="wrap">
+  <a href="#resumen">Resumen</a><a href="#antes-despues">Antes y después</a><a href="#hallazgos">Hallazgos</a><a href="#prioridades">Prioridades</a><a href="#ruta">Hoja de ruta</a><a href="#estilo">Guía de estilo</a><a href="#validacion">Validación</a><a href="#indicadores">Indicadores</a>
+</div></nav>
+
+<main class="wrap">
+
+<h2 id="resumen"><span class="n">1</span>Resumen ejecutivo</h2>
+<p class="lead">El portal cumple su función: publica cada día las normas legales y las ediciones oficiales. Sus problemas están en la <strong>presentación, la jerarquía y el uso en celulares</strong>, no en el contenido.</p>
+<p>El texto es muy pequeño, el buscador no aparece en la portada, el zoom está bloqueado en móviles y la portada mide más de 5.000 px de alto en un celular. La propuesta conserva la identidad de El Peruano (rojo institucional, logotipo, tipografía Lato y estructura de secciones) y reorganiza la información para que encontrar, leer y compartir una norma tome menos pasos.</p>
+
+<div class="kpis">
+  <div class="kpi"><b>11–13 px</b><span>tamaño del texto de contenido hoy (la recomendación es 16 px)</span></div>
+  <div class="kpi"><b>25 de 57</b><span>enlaces con menos de 24 px de alto en el celular</span></div>
+  <div class="kpi"><b>5.039 px</b><span>alto de la portada en un celular de 375 px</span></div>
+  <div class="kpi"><b>0</b><span>campos de búsqueda visibles en la portada</span></div>
+</div>
+
+<h3>Los tres cambios de mayor impacto</h3>
+<div class="top3">
+  <div><b>Buscador en primer plano, con sugerencias.</b> Pasa de ser una imagen al final de la página a un campo visible en el encabezado que sugiere normas mientras se escribe y recuerda las búsquedas recientes.</div>
+  <div><b>Normas por fecha y por norma.</b> Se mantiene el rango «Desde / Hasta» del original, con atajos (Hoy, Ayer, Últimos 7 días) y el contador «Hemos encontrado N dispositivos». Cada norma tiene su propia página con el texto completo, legible en el celular, con descarga, cuadernillo y opción de compartir.</div>
+  <div><b>Una experiencia pensada para el celular.</b> Barra de navegación inferior al alcance del pulgar, menú lateral por secciones, botones de 40–52 px, tamaño de letra ajustable en el texto de la norma y una sección de noticias con los titulares de elperuano.pe.</div>
+</div>
+
+<h2 id="antes-despues"><span class="n">2</span>Antes y después</h2>
+<p class="note">Capturas del portal actual tomadas el 30/11/2026 y del prototipo el 01/12/2026, en un celular de 375 px y en escritorio. Toca una imagen para verla en tamaño completo.</p>
+
+<h3>Portada en el celular</h3>
+<div class="ba">
+  <figure><span class="tag antes">Antes</span><a href="img/antes-inicio-movil.jpg"><img src="img/antes-inicio-movil.jpg" alt="Portada actual en el celular: logotipo, barra MENU y listas de texto pequeño" width="337" height="731" loading="lazy"></a>
+    <figcaption>Sin buscador. El logotipo y la barra «MENU» ocupan la parte superior y el título «Publicaciones del día» se repite.</figcaption></figure>
+  <figure><span class="tag despues">Después</span><a href="img/despues-inicio-movil.jpg"><img src="img/despues-inicio-movil.jpg" alt="Portada propuesta: buscador, accesos rápidos y cuatro bloques de la edición del día" width="337" height="731" loading="lazy"></a>
+    <figcaption>Misma estructura que el original (barra MENÚ, «Publicaciones del día» con edición y páginas), más buscador visible, letra más grande y una barra inferior de navegación.</figcaption></figure>
+</div>
+
+<h3>Normas Legales</h3>
+<div class="ba">
+  <figure><span class="tag antes">Antes</span><a href="img/antes-normas-movil.jpg"><img src="img/antes-normas-movil.jpg" alt="Página actual de Normas Legales con campos de fecha y tarjetas rosadas" width="337" height="731" loading="lazy"></a>
+    <figcaption>Solo filtra por fecha, con campos pequeños. Cada tarjeta repite «Todo el cuadernillo» y en la parte inferior aparece un anuncio superpuesto.</figcaption></figure>
+  <figure><span class="tag despues">Después</span><a href="img/despues-normas-movil.jpg"><img src="img/despues-normas-movil.jpg" alt="Página propuesta de Normas Legales con el rango de fechas Desde y Hasta, atajos Hoy, Ayer y Últimos 7 días, y el contador de resultados" width="337" height="731" loading="lazy"></a>
+    <figcaption>Conserva el rango «Desde / Hasta», la casilla de edición extraordinaria y el contador del original. Añade atajos de fecha, filtros por entidad, tipo, palabra clave y nivel de gobierno, y la lista se agrupa por día.</figcaption></figure>
+</div>
+
+<h3>Página de cada norma</h3>
+<div class="ba">
+  <figure><span class="tag despues">Después</span><a href="img/despues-norma-movil.jpg"><img src="img/despues-norma-movil.jpg" alt="Página de la norma en el celular con su entidad, número, sumilla, fecha y botones" width="337" height="731" loading="lazy"></a>
+    <figcaption>Hoy, al tocar una norma se sale del portal al buscador. En la propuesta cada norma tiene su página con el texto completo, descarga individual, cuadernillo, WhatsApp, imprimir y tamaño de letra.</figcaption></figure>
+  <figure><span class="tag despues">Después</span><a href="img/despues-norma-escritorio.jpg"><img src="img/despues-norma-escritorio.jpg" alt="Página de la norma en escritorio con el texto y una columna de otras normas de la misma fecha" width="480" height="304" loading="lazy"></a>
+    <figcaption>En escritorio, una columna lateral muestra otras normas de la misma fecha y al final se puede pasar a la norma anterior o siguiente.</figcaption></figure>
+</div>
+
+<h3>Escritorio</h3>
+<div class="ba wide">
+  <figure><span class="tag antes">Antes</span><a href="img/antes-escritorio.jpg"><img src="img/antes-escritorio.jpg" alt="Portada actual en escritorio con cajas con barra de desplazamiento propia y banners de imagen" width="799" height="609" loading="lazy"></a>
+    <figcaption>Cajas con su propia barra de desplazamiento, banners con el texto dentro de la imagen y el buscador escondido en la columna lateral.</figcaption></figure>
+  <figure><span class="tag despues">Después</span><a href="img/despues-escritorio.jpg"><img src="img/despues-escritorio.jpg" alt="Portada propuesta en escritorio con buscador en el encabezado y menú rojo" width="480" height="304" loading="lazy"></a>
+    <figcaption>Las tres cajas del original (Publicaciones del día, Normas Destacadas, Las más leídas) y los mosaicos grises, con el buscador en el encabezado y un menú rojo con submenús.</figcaption></figure>
+</div>
+
+<h3>Nuevas funciones</h3>
+<div class="gal">
+  <figure><a href="img/despues-noticias-movil.jpg"><img src="img/despues-noticias-movil.jpg" alt="Sección de noticias con foto, titular, resumen y hora" width="337" height="731" loading="lazy"></a><figcaption><b>Noticias.</b> Los titulares del día de elperuano.pe, con foto, resumen y hora. El portal actual tiene el espacio de noticias, pero aparece vacío.</figcaption></figure>
+  <figure><a href="img/despues-sugerencias-movil.jpg"><img src="img/despues-sugerencias-movil.jpg" alt="Sugerencias de búsqueda mientras se escribe, con la fecha de cada norma" width="337" height="731" loading="lazy"></a><figcaption><b>Sugerencias al escribir.</b> Busca en todas las fechas, muestra la fecha de cada norma y la abre directamente.</figcaption></figure>
+  <figure><a href="img/despues-boletin-tablet.jpg"><img src="img/despues-boletin-tablet.jpg" alt="Tabla de ediciones del Boletín Oficial en tablet" width="400" height="544" loading="lazy"></a><figcaption><b>Ediciones en tabla.</b> En el celular se convierte en filas compactas.</figcaption></figure>
+</div>
+
+<h2 id="hallazgos"><span class="n">3</span>Hallazgos: lo que no funciona bien</h2>
+<p class="note">Cada hallazgo tiene un código (H1, H2…) que se usa en la matriz de prioridades y en la hoja de ruta.</p>
+
+<h3>Encabezado y navegación</h3>
+<div class="f"><h4><span class="id">H1</span><span class="sev alta">Alta</span>El zoom está bloqueado en celulares</h4>
+<p>La etiqueta viewport incluye <code>maximum-scale=1.0, user-scalable=no</code>. Con texto de 11–13 px, quien necesita ampliar no puede hacerlo. Incumple WCAG 1.4.4 (cambio de tamaño del texto).</p>
+<p class="sol">Propuesta: viewport estándar sin bloqueo y texto base de 16 px.</p></div>
+<div class="f"><h4><span class="id">H2</span><span class="sev media">Media</span>Menú móvil poco eficiente</h4>
+<p>En el celular, el logotipo y la barra «MENU» ocupan unos 160 px antes del contenido, y todas las secciones dependen de un solo botón. «Jurisprudencia» enlaza a «#»: solo despliega el submenú y no lleva a ninguna página.</p>
+<p class="sol">Propuesta: encabezado compacto (☰ · logotipo · 🔍), menú lateral con acordeones de 52 px y barra inferior fija: Inicio, Normas, Buscar, Boletín y Más.</p></div>
+<div class="f"><h4><span class="id">H3</span><span class="sev baja">Baja</span>Abreviaturas y faltas de tilde</h4>
+<p>«Con. Mineras», «Rem. Judiciales», «Edic. Judiciales», «Boletin», «Indices» y «Més» (en el filtro del Boletín) dan una imagen descuidada en un medio oficial.</p>
+<p class="sol">Propuesta: nombres completos y con la ortografía correcta.</p></div>
+
+<h3>Buscador y filtros</h3>
+<div class="f"><h4><span class="id">H4</span><span class="sev alta">Alta</span>El buscador no se ve en la portada</h4>
+<p>Buscar una norma es la tarea principal en un diario oficial, pero el buscador solo existe como una imagen «Buscador en línea» al final de la columna lateral. Además, lleva a otro dominio con otro diseño: otro tono de rojo, otra tipografía, modo oscuro y publicidad.</p>
+<p class="sol">Propuesta: buscador en el encabezado con sugerencias al escribir, búsquedas recientes y filtros avanzados (tipo, entidad, rango de fechas y edición extraordinaria).</p></div>
+<div class="f"><h4><span class="id">H5</span><span class="sev media">Media</span>Filtros mínimos en las páginas internas</h4>
+<p>En Normas Legales solo se filtra por fecha. Los campos de fecha usan cursiva gris grande, que parece un texto de ejemplo y no un valor.</p>
+<p class="sol">Propuesta: filtros por palabra clave, entidad, tipo y nivel de gobierno, con contador de resultados y resaltado del término buscado.</p></div>
+
+<h3>Presentación de normas y publicaciones</h3>
+<div class="f"><h4><span class="id">H6</span><span class="sev alta">Alta</span>Cajas con barra de desplazamiento propia</h4>
+<p>En escritorio, «Normas destacadas» y «Las más leídas» son cajas de altura fija con su propio scroll dentro de la página. Esconden contenido, se manejan mal con trackpad o teclado y obligan a leer en una columna de unos 160 px.</p>
+<p class="sol">Propuesta: un solo bloque con pestañas (Destacadas / Más leídas), que muestra todo su contenido y enlaza a las 20 normas del día.</p></div>
+<div class="f"><h4><span class="id">H7</span><span class="sev media">Media</span>Jerarquía débil y enlaces repetidos</h4>
+<p>Entidad, número y resumen tienen casi el mismo peso visual. Cada una de las 20 tarjetas repite «Todo el cuadernillo» con el mismo enlace. Las normas no se agrupan, aunque la edición impresa sí las ordena por poder o nivel de gobierno.</p>
+<p class="sol">Propuesta: tres niveles claros (entidad → número → resumen), grupos con encabezado rojo, como en la edición impresa, y el enlace al cuadernillo una sola vez.</p></div>
+<div class="f"><h4><span class="id">H8</span><span class="sev alta">Alta</span>La norma no se puede leer dentro del portal</h4>
+<p>Al tocar una norma, el portal abre otro sitio (el buscador oficial), con otro diseño y publicidad. No hay opción para copiar o compartir su enlace, aunque en el Perú las normas circulan mucho por WhatsApp y correo.</p>
+<p class="sol">Propuesta: una página propia para cada norma, dentro del portal, con el texto completo, tamaño de letra ajustable, descarga individual, cuadernillo, imprimir, copiar el enlace, WhatsApp y paso a la norma anterior o siguiente.</p></div>
+<div class="f"><h4><span class="id">H15</span><span class="sev media">Media</span>El espacio de noticias está vacío</h4>
+<p>La página de Normas Legales reserva un bloque para las noticias de Andina, pero carga vacío. El usuario no ve ninguna noticia en el Diario Oficial, aunque elperuano.pe publica cada día notas sobre las normas.</p>
+<p class="sol">Propuesta: una sección «Noticias» en la portada con los titulares de elperuano.pe (foto, resumen y hora). Si una noticia trata de una norma, se muestra también en la página de esa norma.</p></div>
+<div class="f"><h4><span class="id">H9</span><span class="sev media">Media</span>Listados de ediciones con mucho scroll</h4>
+<p>En el Boletín Oficial, cada una de las 30 ediciones del mes muestra una miniatura grande de la portada. En Casaciones, cada tarjeta tiene una línea vacía y un botón «Descarga» sin contexto.</p>
+<p class="sol">Propuesta: tabla de ediciones que en el celular se convierte en filas compactas, y una consulta de edición por fecha que abre el cuadernillo real.</p></div>
+
+<h3>Diseño visual y accesibilidad</h3>
+<div class="f"><h4><span class="id">H10</span><span class="sev alta">Alta</span>Texto pequeño y áreas táctiles reducidas</h4>
+<p>El contenido mide entre 11,5 y 12,8 px; el cuerpo declara Times New Roman y los bloques usan Lato. En el celular, 25 de 57 enlaces miden menos de 24 px de alto (WCAG 2.5.8).</p>
+<p class="sol">Propuesta: Lato en todo el sitio, texto base de 16 px y controles de 40–52 px.</p></div>
+<div class="f"><h4><span class="id">H11</span><span class="sev media">Media</span>Información dentro de imágenes</h4>
+<p>«Normas relevantes», «Normas actualizadas», «Gabinete Ministerial», «Designaciones» y «Autenticidad» son banners con el texto dentro de la imagen. No se adaptan a la pantalla, no se pueden ampliar con nitidez y uno no tiene texto alternativo.</p>
+<p class="sol">Propuesta: «Accesos frecuentes» con texto real, ícono y descripción.</p></div>
+<div class="f"><h4><span class="id">H12</span><span class="sev media">Media</span>Mismo título en todas las páginas</h4>
+<p>Todas las páginas usan como título una lista de palabras clave («Diario Oficial El Peruano | Boletin Oficial | …»). Las pestañas, los marcadores y los lectores de pantalla no distinguen una página de otra (WCAG 2.4.2).</p>
+<p class="sol">Propuesta: un título propio por página, por ejemplo «Normas del día · Diario Oficial El Peruano».</p></div>
+<div class="f"><h4><span class="id">H13</span><span class="sev baja">Baja</span>Enlaces sin HTTPS y publicidad superpuesta</h4>
+<p>Varios enlaces institucionales usan http://. En el celular, un anuncio fijo en la parte inferior tapa el contenido de Normas Legales y del buscador.</p></div>
+<div class="f"><h4><span class="id">H14</span><span class="sev baja">Baja</span>Pie de página sin estructura</h4>
+<p>Los enlaces van en una sola línea, el teléfono no se puede marcar con un toque y los datos legales se mezclan con los servicios.</p>
+<p class="sol">Propuesta: pie en tres columnas, teléfono con enlace <code>tel:</code> y franja legal separada.</p></div>
+
+<h2 id="prioridades"><span class="n">4</span>Matriz de prioridades</h2>
+<p>Ubica cada hallazgo según su impacto en el usuario y el esfuerzo estimado de implementación. Las <strong>mejoras rápidas</strong> se pueden aplicar sobre el sitio actual sin rediseñarlo.</p>
+<div class="matrix" aria-label="Matriz de impacto y esfuerzo">
+  <div class="q qw"><p>Alto impacto · Bajo esfuerzo</p><h4>Mejoras rápidas</h4>
+    <ul><li><b>H1</b> Liberar el zoom</li><li><b>H10</b> Texto base de 16 px</li><li><b>H12</b> Títulos por página</li><li><b>H3</b> Nombres y tildes</li></ul></div>
+  <div class="q"><p>Alto impacto · Alto esfuerzo</p><h4>Proyectos clave</h4>
+    <ul><li><b>H4</b> Buscador con sugerencias</li><li><b>H2</b> Navegación móvil</li><li><b>H6–H7</b> Nueva presentación de normas</li><li><b>H8</b> Página de cada norma</li></ul></div>
+  <div class="q"><p>Impacto medio · Bajo esfuerzo</p><h4>Ajustes de apoyo</h4>
+    <ul><li><b>H11</b> Accesos con texto real</li><li><b>H13</b> HTTPS en todos los enlaces</li><li><b>H14</b> Pie de página</li><li><b>H15</b> Sección de noticias</li></ul></div>
+  <div class="q"><p>Impacto medio · Esfuerzo medio</p><h4>Segunda ola</h4>
+    <ul><li><b>H5</b> Filtros avanzados</li><li><b>H9</b> Ediciones en tabla y consulta por fecha</li></ul></div>
+</div>
+<p class="axis">El esfuerzo es una estimación preliminar; debe confirmarlo el equipo técnico del portal.</p>
+
+<h2 id="ruta"><span class="n">5</span>Hoja de ruta propuesta</h2>
+<div class="road">
+  <div class="ph"><p class="when">Fase 1 · Semanas 1 a 4</p><h4>Mejoras rápidas</h4>
+    <ul><li>Liberar el zoom y subir el texto base a 16 px</li><li>Títulos propios por página</li><li>Corregir nombres y tildes del menú</li><li>Pasar los enlaces a HTTPS</li><li>Reemplazar los banners de imagen por accesos con texto</li></ul></div>
+  <div class="ph"><p class="when">Fase 2 · Meses 2 y 3</p><h4>Nueva experiencia</h4>
+    <ul><li>Encabezado con buscador y sugerencias</li><li>Menú lateral y barra inferior en el celular</li><li>Rango de fechas con atajos y filtros por entidad, tipo y nivel de gobierno</li><li>Página de cada norma con su texto completo y opción para compartir</li><li>Sección de noticias</li><li>Ediciones en tabla y consulta por fecha</li></ul></div>
+  <div class="ph"><p class="when">Fase 3 · Meses 4 a 6</p><h4>Consolidación</h4>
+    <ul><li>Unificar el diseño del buscador oficial con el portal</li><li>Texto de la norma en HTML, además del PDF</li><li>Alertas por entidad o tema</li><li>Auditoría de accesibilidad y pruebas con usuarios</li></ul></div>
+</div>
+
+<h2 id="identidad"><span class="n">6</span>Identidad institucional: lo que se mantiene</h2>
+<ul>
+  <li><strong>Rojo institucional #C23033</strong>, medido en el portal actual, para el menú, los títulos y las acciones. Solo se añade un tono más oscuro (#9E2427) para los estados hover.</li>
+  <li><strong>Logotipo oficial</strong> «El Peruano – Diario Oficial del Bicentenario» y la fecha destacada en el encabezado.</li>
+  <li><strong>Tipografía Lato</strong>, la que ya usa el portal, aplicada de forma consistente.</li>
+  <li><strong>Estructura y nombres de las secciones</strong>: Normas Legales, DOP Electrónico, Normas Actualizadas, Boletín Oficial, Jurisprudencia, DDJJ y TUPA. También se mantienen <strong>todos los enlaces a los documentos oficiales</strong>.</li>
+  <li><strong>Encabezados de sección en rojo</strong>, inspirados en la edición impresa, para agrupar las normas.</li>
+  <li><strong>El mismo estilo visual del portal</strong>, elemento por elemento:
+    <ul>
+      <li>contenido sobre fondo blanco;</li>
+      <li>logo a la izquierda y fecha en rojo a la derecha;</li>
+      <li>barra roja con los rótulos en mayúsculas y «+» en los desplegables;</li>
+      <li>en celular, la barra roja «MENÚ»;</li>
+      <li>las tres cajas de la portada (Publicaciones del día, Normas Destacadas y Las más leídas), con borde gris (#CCCCCC) y título simple;</li>
+      <li>el botón rojo «Ver más»;</li>
+      <li>los mosaicos grises (#D9D9D9) con ícono en círculo blanco, como «Buscador en línea»;</li>
+      <li>la caja gris de Jurídica y el pie beige (#EADCD1).</li>
+    </ul>
+    El rediseño cambia la letra (más grande), el orden, la navegación y la accesibilidad, no la apariencia de la marca.</li>
+</ul>
+
+<h2 id="estilo"><span class="n">7</span>Guía de estilo</h2>
+<h3>Colores y contraste</h3>
+<div class="sw">
+  <div class="s"><i style="background:#C23033"></i><div><b>Rojo institucional</b><span>#C23033 · contraste 5,6:1 sobre blanco</span><span>Menú, títulos, botón principal</span></div></div>
+  <div class="s"><i style="background:#9E2427"></i><div><b>Rojo oscuro</b><span>#9E2427 · 7,7:1</span><span>Hover y estados activos</span></div></div>
+  <div class="s"><i style="background:#FBEEEE;border-bottom:1px solid var(--linea)"></i><div><b>Rojo suave</b><span>#FBEEEE</span><span>Fondos de íconos y avisos</span></div></div>
+  <div class="s"><i style="background:#303030"></i><div><b>Tinta</b><span>#303030 · 13,2:1 (la del portal)</span><span>Títulos y números de norma</span></div></div>
+  <div class="s"><i style="background:#3A3A3A"></i><div><b>Texto</b><span>#3A3A3A · 11,4:1</span><span>Cuerpo de texto</span></div></div>
+  <div class="s"><i style="background:#646464"></i><div><b>Gris</b><span>#646464 · 5,9:1</span><span>Datos secundarios</span></div></div>
+  <div class="s"><i style="background:#EDEDED;border-bottom:1px solid var(--linea)"></i><div><b>Gris claro</b><span>#EDEDED (del portal)</span><span>Caja de Jurídica y paneles de filtros</span></div></div>
+  <div class="s"><i style="background:#D9D9D9"></i><div><b>Gris de mosaico</b><span>#D9D9D9 · borde de cajas #CCCCCC (del portal)</span><span>Accesos como «Buscador en línea»</span></div></div>
+  <div class="s"><i style="background:#EADCD1"></i><div><b>Beige del pie</b><span>#EADCD1 (del portal)</span><span>Pie de página</span></div></div>
+</div>
+<p class="note">Los colores de fondo, bordes y pie se midieron en el portal actual y se mantienen. Todos los textos cumplen WCAG AA (4,5:1 como mínimo), también el rojo sobre el fondo gris (4,8:1). Sobre el beige del pie se usa el rojo oscuro (5,7:1).</p>
+
+<h3>Tipografía (Lato)</h3>
+<div class="type">
+  <p><span style="font-size:32px;font-weight:900;color:var(--tinta);line-height:1.15">Título de página</span><small>26 px móvil / 32 px escritorio · 900</small></p>
+  <p><span style="font-size:20px;font-weight:900;color:var(--tinta)">Título de sección</span><small>20 px · 900</small></p>
+  <p><span style="font-size:16.5px;font-weight:700;color:var(--tinta)">Número de norma</span><small>16–16,5 px · 700</small></p>
+  <p><span style="font-size:16px">Cuerpo y resumen de la norma</span><small>15–16 px · 400</small></p>
+  <p><span style="font-size:12.5px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:var(--rojo)">Entidad / antetítulo</span><small>12–12,5 px · 900 · mayúsculas</small></p>
+</div>
+
+<h3>Componentes</h3>
+<div class="comp">
+  <span class="c-btn">Botón principal</span><span class="c-btn2">Botón secundario</span>
+  <span class="c-chip on">Filtro activo</span><span class="c-chip">Filtro</span>
+</div>
+<div class="comp">
+  <span class="c-grp">Poder Ejecutivo · 7</span>
+  <div class="c-norma"><div class="s1">Defensa</div><div class="s2">RESOLUCIÓN MINISTERIAL N° 01613-2026-DE</div><div class="s3">Autorizan viaje de personal militar de la Fuerza Aérea del Perú…</div></div>
+</div>
+<p class="note">Tamaño táctil mínimo: 40 px en botones secundarios y 48–52 px en los principales y en la navegación. Bordes redondeados de 8–10 px. Sombras muy sutiles, sin animaciones decorativas; se respeta la opción «reducir movimiento» del sistema.</p>
+
+<h2 id="validacion"><span class="n">8</span>Validación del prototipo</h2>
+<ul class="check">
+  <li>Abre sin errores de consola en escritorio (1280 px), tablet (768 px) y celular (375 px y 320 px).</li>
+  <li>Sin desbordamiento horizontal en ninguna vista (Inicio, Normas Legales, página de la norma, Boletín y Casaciones), incluso a 320 px.</li>
+  <li>Funcionan el rango de fechas y sus atajos (Hoy, Ayer, Últimos 7 días), la casilla de edición extraordinaria, el contador de resultados, «Ver más» por tandas de 25, los filtros, los grupos por nivel de gobierno, la página de cada norma con su texto, el paso a la norma anterior o siguiente, la vuelta a la lista en el mismo punto, el buscador con sugerencias y teclado (↑ ↓ Enter Esc), las noticias y la barra inferior.</li>
+  <li>Botones y controles de 40 px o más; navegación con teclado y foco visible; enlace «Saltar al contenido»; zoom libre.</li>
+  <li>Todos los datos son reales: 436 normas publicadas del 25/11 al 01/12/2026 (34 en edición extraordinaria) con su texto completo, las 5 Normas Destacadas de la portada y 16 titulares de elperuano.pe. No hay normas ni noticias inventadas.</li>
+</ul>
+<div class="limits"><b>Alcance y supuestos del prototipo</b>
+<ul>
+  <li><b>Fechas disponibles:</b> el prototipo contiene las normas del 25/11 al 01/12/2026. Para otras fechas se ofrece el enlace al portal oficial.</li>
+  <li><b>Normas sin texto web:</b> 8 normas se publicaron como separata especial y el portal solo las ofrece en PDF; otras 3 no tienen texto web en el buscador oficial. En esos casos la página de la norma lleva directamente al PDF.</li>
+  <li><b>Diferencia en el conteo:</b> el 01/12/2026 el portal indicaba «54 dispositivos», pero su propia lista mostraba 50 normas. El prototipo cuenta las normas que aparecen en la lista.</li>
+  <li><b>Agrupación por nivel de gobierno:</b> la propone el prototipo a partir del nombre de cada entidad; la edición oficial debe validarla.</li>
+  <li><b>Noticias:</b> son titulares del 01/12/2026; en el portal real se cargarían automáticamente.</li>
+</ul></div>
+
+<h2 id="indicadores"><span class="n">9</span>Indicadores para medir el resultado</h2>
+<p>Se recomienda medir la situación actual (línea base) antes de implementar los cambios y repetir la medición 3 meses después.</p>
+<div class="tw"><table class="stack">
+<thead><tr><th>Indicador</th><th>Cómo medirlo</th><th>Meta sugerida</th></tr></thead>
+<tbody>
+<tr><td data-l="Indicador"><b>Tiempo para encontrar una norma</b></td><td data-l="Cómo medirlo">Prueba con 5–8 usuarios (abogados, funcionarios y ciudadanos) y una tarea definida</td><td data-l="Meta sugerida">Reducirlo a la mitad</td></tr>
+<tr><td data-l="Indicador"><b>Uso del buscador</b></td><td data-l="Cómo medirlo">Porcentaje de sesiones que usan el buscador (analítica web)</td><td data-l="Meta sugerida">Aumento sostenido</td></tr>
+<tr><td data-l="Indicador"><b>Llegada a un documento desde el celular</b></td><td data-l="Cómo medirlo">Porcentaje de sesiones móviles que abren una norma o un PDF</td><td data-l="Meta sugerida">Aumento sostenido</td></tr>
+<tr><td data-l="Indicador"><b>Accesibilidad</b></td><td data-l="Cómo medirlo">Lighthouse o axe en las 5 páginas principales</td><td data-l="Meta sugerida">90 puntos o más</td></tr>
+<tr><td data-l="Indicador"><b>Normas compartidas</b></td><td data-l="Cómo medirlo">Clics en «Copiar enlace» y «WhatsApp»</td><td data-l="Meta sugerida">Indicador nuevo</td></tr>
+</tbody></table></div>
+
+<h2 id="recomendaciones"><span class="n">10</span>Recomendaciones adicionales</h2>
+<ol>
+  <li><strong>Unificar el buscador oficial</strong> (busquedas.elperuano.pe) con el diseño del portal y retirar la publicidad que tapa el contenido.</li>
+  <li><strong>Publicar el texto de las normas en HTML</strong>, además del PDF, para leerlas en el celular sin hacer zoom.</li>
+  <li><strong>Enlaces permanentes</strong> con título y vista previa al compartir por WhatsApp o correo.</li>
+  <li><strong>Alertas por entidad o tema</strong>, por correo o notificación.</li>
+  <li><strong>Validar con usuarios reales</strong> antes del desarrollo final y hacer una auditoría de accesibilidad completa.</li>
+</ol>
+
+</main>
+<footer><div class="wrap">Informe elaborado como propuesta interna. Prototipo no oficial; los datos proceden de los portales públicos diariooficial.elperuano.pe, busquedas.elperuano.pe y elperuano.pe (consultados el 01/12/2026).</div></footer>
+</body>
+</html>
