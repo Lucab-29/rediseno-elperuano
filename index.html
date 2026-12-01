@@ -59,7 +59,13 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .menubar svg{width:26px;height:26px}
 .wordmark{font-family:Georgia,'Times New Roman',serif;font-weight:900;color:var(--rojo);font-size:26px;letter-spacing:-.5px;line-height:1}
 .wordmark small{display:block;font-family:Lato,Arial,sans-serif;font-size:11px;letter-spacing:1.6px;color:var(--tinta);font-weight:700;margin-bottom:2px}
-.hdr-meta{display:none}
+/* Fecha del día en el encabezado, también en el celular */
+.hdr-meta{display:block;flex:none;text-align:right;line-height:1.15}
+.hdr-meta b{display:block;color:var(--rojo);font-size:16px;font-weight:900;text-transform:uppercase}
+.hdr-meta span{color:var(--gris);font-size:12px;white-space:nowrap}
+.hdr-meta{order:1}
+#toggleSearch{order:2;margin-right:-8px}
+@media (max-width:999px){.brand img{height:44px}}
 
 /* Buscador */
 .searchrow{display:none;padding:4px 0 14px}
@@ -283,39 +289,49 @@ h3{font-size:16.5px;font-weight:700}
 .empty svg{width:40px;height:40px;margin:0 auto 8px;color:#C4C4C4}
 mark{background:#FFE9A8;color:inherit;padding:0 1px;border-radius:2px}
 
-/* Rango de fechas, como el formulario «Desde / Hasta / Buscar» del original, siempre visible */
-.rango{padding:14px;background:var(--papel);border:1px solid var(--linea);margin-bottom:12px}
-.rango>p{margin:0 0 10px;font-size:14.5px;color:var(--tinta)}
+/* Normas Legales: primero la fecha, luego la lista */
+.n-hd{margin:0 0 12px}
+.n-hd h1{color:var(--rojo)}
+.n-fecha{font-size:19px;font-weight:900;color:var(--tinta);margin:4px 0 0;line-height:1.25}
+.n-cuenta{font-size:14.5px;color:var(--gris);margin:4px 0 0}
+.n-cuenta b{color:var(--tinta)}
+.n-cuenta a{font-weight:700;white-space:nowrap}
+/* Selector de fecha en una sola fila; «Otra fecha» abre Desde / Hasta como en el original */
+.n-sel{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 10px;padding:2px 16px}
+.n-sel::-webkit-scrollbar{display:none}
+.n-sel .chip svg{width:17px;height:17px}
+.rango{display:none;padding:12px 14px;background:var(--papel);border:1px solid var(--linea);margin-bottom:12px}
+.rango.open{display:block}
 .r-fechas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .r-fechas .ctl{border-color:#D9A3A4}
-.r-atajos{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px}
-.r-atajos .chip{min-height:36px;font-size:13.5px}
-.r-pie{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px}
-.r-pie .btn{min-width:130px}
-.resbar{background:var(--rojo-suave);border:1px solid #F0D6D6;padding:12px 14px;text-align:center;font-size:15.5px;color:var(--tinta);margin:0 0 12px}
-.resbar b{font-weight:900}
-.resbar small{display:block;font-size:13px;color:var(--gris);margin-top:2px}
+.r-pie{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:13.5px;color:var(--gris)}
+.n-bar{display:flex;gap:8px;margin-bottom:4px}
+.n-bar .field input{height:44px;font-size:15px}
+.n-bar .btn{min-height:44px}
 
-/* Tarjeta de norma como la del original: miniatura de la página, ENTIDAD, número, fecha, sumilla y botones */
-.dia-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:18px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--rojo);font-size:15px;font-weight:900;color:var(--tinta)}
-.dia-h:first-child{margin-top:4px}
+/* Lista de normas: una fila por norma (ENTIDAD, número, sumilla); toda la fila abre la norma */
+.dia-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:20px 0 0;padding:8px 0;border-bottom:2px solid var(--rojo);font-size:15.5px;font-weight:900;color:var(--tinta)}
+.dia-h:first-child{margin-top:0}
 .dia-h span{font-size:13px;font-weight:700;color:var(--gris)}
-.nl{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;padding:14px;margin-bottom:10px;background:#F7F1F1;border:1px solid #EADADA;border-radius:6px}
-.nl .pag{grid-column:1;grid-row:1/span 3;width:64px;height:84px;object-fit:cover;object-position:top;border:1px solid #CFCFCF;background:#fff}
-.nl .sector,.nl h3,.nl .fecha{grid-column:2}
-.nl .sector{font-size:14.5px;font-weight:900;text-transform:uppercase;color:var(--rojo);margin:0;line-height:1.3;overflow-wrap:anywhere}
-.nl h3{font-size:15.5px;font-weight:900;margin:4px 0 0;overflow-wrap:anywhere}
+.nlist{list-style:none;margin:0;padding:0}
+.nl{position:relative;display:grid;grid-template-columns:46px minmax(0,1fr) 18px;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--linea)}
+.nl:hover{background:#FBF7F7}
+.nl .pag{grid-column:1;grid-row:1/span 4;width:46px;height:60px;object-fit:cover;object-position:top;border:1px solid #CFCFCF;background:#fff}
+.nl .sector{grid-column:2;font-size:13px;font-weight:900;text-transform:uppercase;color:var(--rojo);margin:0;line-height:1.3;overflow-wrap:anywhere}
+.nl h3{grid-column:2;font-size:15.5px;font-weight:900;margin:0;line-height:1.3;overflow-wrap:anywhere}
 .nl h3 a{color:var(--tinta);text-decoration:none}
-.nl h3 a:hover{color:var(--rojo);text-decoration:underline}
-.nl .fecha{font-size:13.5px;font-weight:700;color:var(--tinta);margin:4px 0 0}
-.nl .sum{grid-column:1/-1;margin:6px 0 0;font-size:15px;line-height:1.5}
-.nl .acts{grid-column:1/-1}
-.nl .act.pri{background:var(--rojo);border-color:var(--rojo);color:#fff}
-.nl .act.pri:hover{background:var(--rojo-osc);color:#fff}
-.extra{display:inline-block;margin-left:6px;font-size:11px;font-weight:900;letter-spacing:.4px;text-transform:uppercase;color:#fff;background:var(--rojo-osc);border-radius:4px;padding:1px 6px;vertical-align:1px}
-.mas-res{margin-top:6px}
-.f-kw{display:flex;gap:8px;margin-bottom:10px}
-.f-kw .field input{height:46px}
+.nl h3 a::after{content:"";position:absolute;inset:0}
+.nl:hover h3 a{color:var(--rojo);text-decoration:underline}
+.nl .sum{grid-column:2;margin:2px 0 0;font-size:14.5px;line-height:1.45;color:var(--texto);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nl .meta{grid-column:2;display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;font-size:13px;color:var(--gris)}
+.nl .meta a,.nl .meta button{position:relative;z-index:1;display:inline-flex;align-items:center;gap:4px;min-height:34px;font:inherit;font-weight:700;color:var(--rojo);text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
+.nl .meta svg{width:15px;height:15px}
+.nl .chev{grid-column:3;grid-row:1/span 4;align-self:center;width:18px;height:18px;color:#B5B5B5}
+.extra{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.4px;text-transform:uppercase;color:#fff;background:var(--rojo-osc);border-radius:4px;padding:1px 6px}
+.mas-res{margin-top:14px}
+/* Normas de hoy en la portada */
+.hoy-hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.hoy-hd p{margin:0;font-size:14px;color:var(--gris)}
 
 /* Página de la norma: lectura del texto completo */
 .migas{font-size:13.5px;color:var(--gris);margin:0 0 10px;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
@@ -439,9 +455,9 @@ footer p{margin:0 0 6px}
   .sheet-acts{grid-template-columns:repeat(3,1fr)}
   .sheet-acts .wide{grid-column:auto}
   .r-fechas{grid-template-columns:repeat(2,minmax(0,220px))}
-  .nl{grid-template-columns:86px minmax(0,1fr)}
-  .nl .pag{width:86px;height:112px;grid-row:1/span 5}
-  .nl .sum,.nl .acts{grid-column:2}
+  .nl{grid-template-columns:58px minmax(0,1fr) 18px;padding:14px 4px}
+  .nl .pag{width:58px;height:76px}
+  .nl .sum{-webkit-line-clamp:3}
   .news{grid-template-columns:1fr 1fr;gap:16px 20px}
   .nw.top{grid-column:1/-1;grid-template-columns:1.2fr 1fr;gap:16px}
   .doc-hd h1{font-size:27px}
@@ -475,11 +491,10 @@ footer p{margin:0 0 6px}
   .sections{grid-template-columns:repeat(4,1fr)}
   .layout{grid-template-columns:280px minmax(0,1fr);align-items:start}
   .filters{display:grid!important;position:sticky;top:16px}
-  .rango{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px}
-  .rango>p{flex-basis:100%;margin:0}
+  .rango.open{display:flex;align-items:flex-end;gap:10px 18px}
   .r-fechas{grid-template-columns:repeat(2,190px)}
-  .r-atajos{margin:0 0 4px}
-  .r-pie{margin:0 0 0 auto;gap:18px}
+  .r-pie{margin:0;flex:1}
+  .n-fecha{font-size:22px}
   .doc-wrap{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:28px;align-items:start}
   .doc-side{position:sticky;top:16px;margin-top:0}
   .f-grid{grid-template-columns:1.4fr 1fr 1fr}
@@ -680,7 +695,6 @@ footer p{margin:0 0 6px}
         <div style="min-width:0">
           <div class="sec-hd" style="margin-top:4px">
             <h1 id="h-inicio" style="color:var(--rojo)">Publicaciones del día</h1>
-            <span class="datepill only-m"><svg class="i"><use href="#i-cal"/></svg>01/12/2026</span>
           </div>
 
           <div class="trio">
@@ -713,9 +727,14 @@ footer p{margin:0 0 6px}
             </section>
           </div>
 
-          <section class="sec" aria-labelledby="h-niv">
-            <div class="sec-hd"><h2 id="h-niv">Normas de hoy por nivel de gobierno</h2></div>
-            <div class="levels" id="levels" style="margin-top:0"></div>
+          <section class="sec" aria-labelledby="h-hoy">
+            <div class="sec-hd"><h2 id="h-hoy">Normas de hoy</h2><a class="more" href="#normas" data-hoy>Ver todas <svg class="i" style="width:16px;height:16px"><use href="#i-right"/></svg></a></div>
+            <div class="panel bx">
+              <div class="hoy-hd"><p id="hoyTxt"></p></div>
+              <div class="n-sel" id="levels" role="group" aria-label="Por nivel de gobierno" style="margin:8px -14px 4px;padding:2px 14px"></div>
+              <ul class="nlist" id="hoyList"></ul>
+              <a class="vermas" href="#normas" id="hoyMas" data-hoy><svg class="i"><use href="#i-plusc"/></svg><span>Ver todas</span></a>
+            </div>
           </section>
 
           <section class="sec" id="noticias" aria-labelledby="h-not">
@@ -801,44 +820,42 @@ footer p{margin:0 0 6px}
 
     <!-- ============ NORMAS ============ -->
     <section class="view" id="v-normas" aria-labelledby="h-normas">
-      <div class="pagehead" style="margin-bottom:10px">
+      <!-- Primero la fecha y cuántas normas hay; después, la lista -->
+      <div class="n-hd">
         <h1 id="h-normas">Normas Legales</h1>
+        <p class="n-fecha" id="nFecha"></p>
+        <p class="n-cuenta" id="nCount" aria-live="polite"></p>
       </div>
 
-      <!-- Rango de fechas siempre visible, como en el portal original -->
-      <form class="rango" id="rango" aria-label="Filtrar por rango de fechas">
-        <p>Use un rango de fechas personalizado para filtrar su resultado.</p>
+      <div class="n-sel" role="group" aria-label="Elegir fecha">
+        <button class="chip" type="button" data-rango="hoy">Hoy</button>
+        <button class="chip" type="button" data-rango="ayer">Ayer</button>
+        <button class="chip" type="button" data-rango="7">7 días</button>
+        <button class="chip" type="button" id="nOtra" aria-expanded="false" aria-controls="rango"><svg class="i"><use href="#i-cal"/></svg>Otra fecha</button>
+      </div>
+      <!-- Rango «Desde / Hasta» del portal original -->
+      <form class="rango" id="rango" aria-label="Rango de fechas">
         <div class="r-fechas">
           <div><label class="lbl" for="nDesde">Desde</label><input class="ctl" type="date" id="nDesde" min="2026-11-25" max="2026-12-01" required></div>
           <div><label class="lbl" for="nHasta">Hasta</label><input class="ctl" type="date" id="nHasta" min="2026-11-25" max="2026-12-01" required></div>
         </div>
-        <div class="r-atajos" role="group" aria-label="Fechas rápidas">
-          <button class="chip" type="button" data-rango="hoy">Hoy</button>
-          <button class="chip" type="button" data-rango="ayer">Ayer</button>
-          <button class="chip" type="button" data-rango="7">Últimos 7 días</button>
-        </div>
-        <div class="r-pie">
-          <label class="check"><input type="checkbox" id="nExtra"> Solo edición extraordinaria</label>
-          <button class="btn btn-pri" type="submit"><svg class="i"><use href="#i-search"/></svg>Buscar</button>
-        </div>
+        <div class="r-pie"><span>Normas disponibles del 25/11 al 01/12/2026</span><button class="btn btn-pri btn-sm" type="submit"><svg class="i"><use href="#i-search"/></svg>Buscar</button></div>
       </form>
-
-      <p class="resbar" id="nCount" aria-live="polite"></p>
       <div class="notice" id="nNotice" hidden></div>
 
       <div class="layout">
         <aside class="panel filters" id="filters" aria-label="Filtrar resultados">
-          <div><label class="lbl" for="nQ">Palabra clave</label><input class="ctl" id="nQ" type="search" placeholder="Ej.: SBS, ordenanza, Cusco"></div>
           <div><label class="lbl" for="nEnt">Entidad</label><select class="ctl" id="nEnt"><option value="">Todas</option></select></div>
           <div><label class="lbl" for="nTipo">Tipo de dispositivo</label><select class="ctl" id="nTipo"><option value="">Todos</option></select></div>
+          <div><label class="lbl" for="nNivel">Nivel de gobierno</label><select class="ctl" id="nNivel"><option value="">Todos</option></select></div>
+          <label class="check"><input type="checkbox" id="nExtra"> Solo edición extraordinaria</label>
           <button class="btn btn-sec btn-sm" type="button" id="nReset">Limpiar filtros</button>
         </aside>
         <div style="min-width:0">
-          <div class="toolbar only-m">
-            <p class="count" id="nCount2"></p>
-            <button class="btn btn-sec btn-sm" id="nFiltBtn" aria-expanded="false" aria-controls="filters"><svg class="i"><use href="#i-filter"/></svg>Más filtros</button>
+          <div class="n-bar">
+            <div class="field"><svg class="i"><use href="#i-search"/></svg><label class="sr" for="nQ">Buscar en esta lista</label><input id="nQ" type="search" placeholder="Buscar norma"></div>
+            <button class="btn btn-sec only-m" type="button" id="nFiltBtn" aria-expanded="false" aria-controls="filters"><svg class="i"><use href="#i-filter"/></svg>Filtros</button>
           </div>
-          <div class="jump" id="jump" role="group" aria-label="Nivel de gobierno"></div>
           <div id="nList"></div>
           <button class="vermas mas-res" type="button" id="nMas" hidden><svg class="i"><use href="#i-plusc"/></svg><span>Ver más</span></button>
         </div>
@@ -1091,8 +1108,12 @@ $('#p-dest').innerHTML=DESTACADAS.map(x=>miniHTML(x)).join('');
 $('#p-leid').innerHTML=LEIDAS.map((x,i)=>miniHTML(x,i>=4)).join('');
 $('#leidMas').onclick=e=>{const b=e.currentTarget,o=b.getAttribute('aria-expanded')!=='true';
   $$('#p-leid li').forEach((li,i)=>{if(i>=4)li.hidden=!o});b.setAttribute('aria-expanded',o);b.querySelector('span').textContent=o?'Ver menos':'Ver más';};
+/* Normas de hoy, una por fila, como en la página de Normas Legales */
+$('#hoyTxt').innerHTML=`${fechaLarga(HOYISO)} · <b>${HOY.length} normas</b>`;
 $('#levels').innerHTML=Object.entries(GRUPOS).map(([k,v])=>{const c=HOY.filter(x=>x.g===k).length;
   return c?`<a class="chip" href="#normas" data-grupo="${k}">${v} <span class="c">${c}</span></a>`:''}).join('');
+$('#hoyList').innerHTML=HOY.slice(0,8).map(x=>fila(x,'')).join('');
+$('#hoyMas').querySelector('span').textContent=`Ver las ${HOY.length} normas de hoy`;
 
 /* Noticias: titulares reales de elperuano.pe; la primera destacada, 7 visibles y el resto con «Ver más» */
 const NOT=window.NOTICIAS||[];
@@ -1120,63 +1141,66 @@ function filtrar(ignorarGrupo){
     &&(!q||fold(x.s+' '+x.n+' '+x.t).includes(fold(q))));
   return {r,q,ent,tipo,extra,d1,d2,nExt:enRango.filter(x=>x.ext).length};
 }
-function tarjeta(x,q){
-  return `<article class="nl">
+/* Una fila por norma: ENTIDAD, número, sumilla y, debajo, PDF y Compartir. Toda la fila abre la norma. */
+function fila(x,q){
+  return `<li class="nl">
     ${x.img?`<img class="pag" loading="lazy" src="${x.img}" alt="" onerror="this.style.visibility='hidden'">`:'<span class="pag" aria-hidden="true"></span>'}
     <p class="sector">${hl(x.s,q)}</p>
     <h3><a href="#norma/${x.key}">${hl(x.n,q)}</a></h3>
-    <p class="fecha">Fecha: ${x.f}${x.ext?'<span class="extra">Edición extraordinaria</span>':''}</p>
     <p class="sum">${hl(x.t,q)}</p>
-    <div class="acts">
-      <a class="act pri" href="#norma/${x.key}">${ico('eye')}Ver norma</a>
-      ${x.pdf?`<a class="act" href="${x.pdf}" target="_blank" rel="noopener">${ico('dl')}Descarga individual</a>`:''}
-      ${x.cuad?`<a class="act" href="${x.cuad}" target="_blank" rel="noopener">${ico('book')}Todo el cuadernillo</a>`:''}
-      <button class="act" type="button" data-ficha="${x.idx}" aria-label="Compartir ${esc(x.n)}">${ico('share')}<span class="hide-s">Compartir</span></button>
-    </div></article>`;
+    <div class="meta">${x.ext?'<span class="extra">Extraordinaria</span>':''}
+      ${x.pdf?`<a href="${x.pdf}" target="_blank" rel="noopener" aria-label="Descargar PDF de ${esc(x.n)}">${ico('dl')}PDF</a>`:''}
+      <button type="button" data-ficha="${x.idx}" aria-label="Compartir ${esc(x.n)}">${ico('share')}Compartir</button></div>
+    <svg class="i chev" aria-hidden="true"><use href="#i-right"/></svg></li>`;
 }
+$('#nNivel').insertAdjacentHTML('beforeend',Object.entries(GRUPOS).map(([k,v])=>`<option value="${k}">${v}</option>`).join(''));
 function renderNormas(){
-  const base=filtrar(true), {r,q,ent,tipo,extra,d1,d2,nExt}=filtrar(false);
+  const {r,q,ent,tipo,extra,d1,d2}=filtrar(false), nExt=r.filter(x=>x.ext).length;
   $$('[data-rango]').forEach(b=>{const k=b.dataset.rango;
     const on=(k==='hoy'&&d1===HOYISO&&d2===HOYISO)||(k==='ayer'&&d1===sumarDias(HOYISO,-1)&&d2===d1)||(k==='7'&&d1===MINISO&&d2===HOYISO);
     b.setAttribute('aria-pressed',on);});
-  $('#jump').innerHTML=`<button class="chip" type="button" data-g="" aria-pressed="${!grupo}">Todas <span class="c">${base.r.length}</span></button>`+
-    Object.entries(GRUPOS).map(([k,v])=>{const c=base.r.filter(x=>x.g===k).length;return c?`<button class="chip" type="button" data-g="${k}" aria-pressed="${grupo===k}">${v} <span class="c">${c}</span></button>`:''}).join('');
-  const nf=[q,ent,tipo].filter(Boolean).length;
-  $('#nFiltBtn').innerHTML=ico('filter')+'Más filtros'+(nf?` (${nf})`:'');
-  const cuando=d1===d2?'Publicadas el '+fechaLarga(d1).toLowerCase():`Del ${dmy(d1)} al ${dmy(d2)}`;
-  $('#nCount').innerHTML=`Hemos encontrado <b>${r.length}</b> dispositivo${r.length===1?'':'s'}, en edición extraordinaria (<b>${nExt}</b>)
-    <small>${cuando}${nf||grupo||extra?' · con filtros aplicados':''}</small>`;
-  $('#nCount2').innerHTML=`<b>${r.length}</b> resultado${r.length===1?'':'s'}`;
+  const otra=!$$('[data-rango]').some(b=>b.getAttribute('aria-pressed')==='true');
+  $('#nOtra').setAttribute('aria-pressed',otra);
+  $('#nNivel').value=grupo;
+  const nf=[ent,tipo,grupo,extra].filter(Boolean).length;
+  $('#nFiltBtn').innerHTML=ico('filter')+'Filtros'+(nf?` (${nf})`:'');
+  /* La fecha va primero, en grande; debajo, cuántas normas hay */
+  $('#nFecha').textContent=d1===d2?fechaLarga(d1):`Del ${dmy(d1)} al ${dmy(d2)}`;
+  const cuad=d1===d2&&d1>=MINISO&&d1<=HOYISO?` · <a href="${BUSQ}cuadernillo/NL/${d1.replace(/-/g,'')}" target="_blank" rel="noopener">Cuadernillo del día ↗</a>`:'';
+  $('#nCount').innerHTML=`<b>${r.length}</b> norma${r.length===1?'':'s'}${nExt?` · ${nExt} en edición extraordinaria`:''}${nf||q?' (con filtros)':''}${cuad}`;
   const n=$('#nNotice');
   if(d2<MINISO||d1>HOYISO||d1<MINISO){n.hidden=false;n.innerHTML=`Este prototipo contiene las normas publicadas del 25/11/2026 al 01/12/2026. <a href="https://diariooficial.elperuano.pe/Normas" target="_blank" rel="noopener">Consultar otras fechas en el portal oficial ↗</a>`;}
   else n.hidden=true;
-  if(!r.length){$('#nList').innerHTML=`<div class="panel empty">${ico('search')}<p><b>Sin resultados</b><br>${extra?'No hay normas en edición extraordinaria en estas fechas.':'Prueba con otras fechas u otra palabra.'}</p></div>`;$('#nMas').hidden=true;return;}
+  if(!r.length){$('#nList').innerHTML=`<div class="panel empty">${ico('search')}<p><b>Sin resultados</b><br>${extra?'No hay normas en edición extraordinaria en estas fechas.':'Prueba con otra fecha u otra palabra.'}</p></div>`;$('#nMas').hidden=true;return;}
   const vis=r.slice(0,limite), porDia=d1!==d2;
-  let html='',dia='';
-  vis.forEach(x=>{ if(porDia&&x.d!==dia){dia=x.d;const c=r.filter(y=>y.d===dia).length;
-      html+=`<h2 class="dia-h">${fechaLarga(dia)}<span>${c} norma${c===1?'':'s'}</span></h2>`;}
-    html+=tarjeta(x,q); });
-  $('#nList').innerHTML=html;
+  let html='',dia=null;
+  vis.forEach(x=>{ if(porDia&&x.d!==dia){ if(dia) html+='</ul>'; dia=x.d; const c=r.filter(y=>y.d===dia).length;
+      html+=`<h2 class="dia-h">${fechaLarga(dia)}<span>${c} norma${c===1?'':'s'}</span></h2><ul class="nlist">`; }
+    else if(dia===null){ dia=''; html+='<ul class="nlist">'; }
+    html+=fila(x,q); });
+  $('#nList').innerHTML=html+'</ul>';
   const resto=r.length-vis.length;
   $('#nMas').hidden=resto<=0;
   $('#nMas').querySelector('span').textContent=`Ver más (${resto} restantes)`;
 }
 function aplicar(){limite=POR_PAG;renderNormas();}
-$('#rango').onsubmit=e=>{e.preventDefault();aplicar();$('#nCount').scrollIntoView({block:'nearest'});};
-['#nDesde','#nHasta'].forEach(s=>$(s).addEventListener('change',aplicar));
+const abrirRango=o=>{$('#rango').classList.toggle('open',o);$('#nOtra').setAttribute('aria-expanded',o);};
+$('#nOtra').onclick=()=>{const o=!$('#rango').classList.contains('open');abrirRango(o);if(o)$('#nDesde').focus();};
+$('#rango').onsubmit=e=>{e.preventDefault();aplicar();abrirRango(false);$('#nFecha').scrollIntoView({block:'nearest'});};
 $$('[data-rango]').forEach(b=>b.onclick=()=>{const k=b.dataset.rango;
   if(k==='hoy'){$('#nDesde').value=$('#nHasta').value=HOYISO}
   else if(k==='ayer'){$('#nDesde').value=$('#nHasta').value=sumarDias(HOYISO,-1)}
   else {$('#nDesde').value=MINISO;$('#nHasta').value=HOYISO}
-  aplicar();});
+  abrirRango(false);aplicar();});
 $('#nMas').onclick=()=>{limite+=POR_PAG;renderNormas();};
-$('#jump').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;grupo=b.dataset.g;aplicar();
-  const top=$('#jump').getBoundingClientRect().top; if(top<0||top>innerHeight/2) $('#jump').scrollIntoView();});
+$('#nNivel').addEventListener('input',e=>{grupo=e.target.value;aplicar();});
 ['#nQ','#nEnt','#nTipo','#nExtra'].forEach(s=>$(s).addEventListener('input',aplicar));
 $('#nReset').onclick=()=>{$('#nQ').value='';$('#nEnt').value='';$('#nTipo').value='';$('#nExtra').checked=false;grupo='';aplicar();};
 $('#nFiltBtn').onclick=e=>{const o=$('#filters').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)};
-document.addEventListener('click',e=>{const a=e.target.closest('[data-grupo]');if(a){grupo=a.dataset.grupo;$('#nDesde').value=$('#nHasta').value=HOYISO;limite=POR_PAG;if(location.hash==='#normas')renderNormas();}});
-addEventListener('scroll',()=>{const j=$('#jump');j.classList.toggle('stuck',j.getBoundingClientRect().top<=parseFloat(getComputedStyle(j).top)+1)},{passive:true});
+/* Desde la portada: los niveles de gobierno y «Ver todas» abren las normas de hoy */
+document.addEventListener('click',e=>{const a=e.target.closest('[data-grupo],[data-hoy]');if(!a)return;
+  grupo=a.dataset.grupo||'';$('#nQ').value='';$('#nEnt').value='';$('#nTipo').value='';$('#nExtra').checked=false;
+  $('#nDesde').value=$('#nHasta').value=HOYISO;limite=POR_PAG;if(location.hash==='#normas')renderNormas();});
 
 /* ===== Página de la norma ===== */
 /* El texto completo de cada día está en datos/textos-AAAAMMDD.js y se carga solo al abrir una norma de esa fecha */
