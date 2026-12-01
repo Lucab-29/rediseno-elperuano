@@ -268,7 +268,12 @@ h3{font-size:16.5px;font-weight:700}
 .supl{display:block;padding:16px;text-decoration:none;color:var(--texto);background:var(--papel)}
 .supl:hover{color:var(--texto)}
 .supl .eyebrow{color:var(--rojo)}
-.supl b{font-weight:900;font-size:22px;color:var(--tinta);display:block;margin:4px 0}
+.supl b{font-weight:900;font-size:19px;color:var(--tinta);display:block;margin:4px 0}
+/* Portada del suplemento a la izquierda y el texto al lado (en escritorio, la portada arriba) */
+.supl{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center}
+.supl img{width:96px;height:auto;border:1px solid var(--linea);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.supl:hover img{box-shadow:0 3px 10px rgba(0,0,0,.22)}
+@media (min-width:1000px){.supl{grid-template-columns:1fr;text-align:center}.supl img{width:160px;margin:0 auto}}
 
 /* Secciones */
 .sections{display:grid;gap:14px}
@@ -303,6 +308,11 @@ mark{background:#FFE9A8;color:inherit;padding:0 1px;border-radius:2px}
 @media (max-width:359px){.dn-fecha{font-size:14px}.dn-fecha svg{display:none}}
 .dn-fecha span{white-space:nowrap}
 .dn-fecha input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;border:0}
+.n-pie{display:flex;justify-content:space-between;align-items:center;gap:6px 10px;flex-wrap:wrap}
+.n-pie .n-cuenta{margin:0}
+.hoybtn{min-height:38px;border-color:var(--rojo);color:var(--rojo);font-weight:900}
+.hoybtn svg{width:17px;height:17px}
+.hoybtn[hidden]{display:none}
 .n-cuenta .lnk{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--rojo);text-decoration:underline;cursor:pointer}
 /* Barra «Normas por fecha» de la portada */
 .fbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;margin:0 0 14px;background:var(--papel);border:1px solid var(--linea)}
@@ -347,9 +357,6 @@ mark{background:#FFE9A8;color:inherit;padding:0 1px;border-radius:2px}
 .nl .chev{grid-column:3;grid-row:1/span 4;align-self:center;width:18px;height:18px;color:#B5B5B5}
 .extra{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.4px;text-transform:uppercase;color:#fff;background:var(--rojo-osc);border-radius:4px;padding:1px 6px}
 .mas-res{margin-top:14px}
-/* Normas de hoy en la portada */
-.hoy-hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:4px}
-.hoy-hd p{margin:0;font-size:14px;color:var(--gris)}
 
 /* Página de la norma: lectura del texto completo */
 .migas{font-size:13.5px;color:var(--gris);margin:0 0 10px;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
@@ -398,9 +405,7 @@ mark{background:#FFE9A8;color:inherit;padding:0 1px;border-radius:2px}
 .nw p{margin:4px 0 0;font-size:14px;line-height:1.45;color:var(--texto);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .nw time{display:block;font-size:12.5px;color:var(--gris);margin-top:4px}
 /* En el celular todas las noticias son filas compactas (titular y hora); la primera grande y el resumen solo desde tablet */
-.nw p{display:none}
-#hoyList .sum{-webkit-line-clamp:1}
-.nw[hidden]{display:none}
+.nw p{display:none}.nw[hidden]{display:none}
 .news-src{font-size:13px;color:var(--gris);margin:8px 0 0}
 
 /* Tabla de ediciones */
@@ -756,16 +761,6 @@ footer p{margin:0 0 4px}
             </section>
           </div>
 
-          <section class="sec" aria-labelledby="h-hoy">
-            <div class="sec-hd"><h2 id="h-hoy">Normas de hoy</h2><a class="more" href="#normas" data-hoy>Ver todas <svg class="i" style="width:16px;height:16px"><use href="#i-right"/></svg></a></div>
-            <div class="panel bx">
-              <div class="hoy-hd"><p id="hoyTxt"></p></div>
-              <div class="n-sel" id="levels" role="group" aria-label="Por nivel de gobierno" style="margin:8px -14px 4px;padding:2px 14px"></div>
-              <ul class="nlist" id="hoyList"></ul>
-              <a class="vermas" href="#normas" id="hoyMas" data-hoy><svg class="i"><use href="#i-plusc"/></svg><span>Ver todas</span></a>
-            </div>
-          </section>
-
           <section class="sec" id="noticias" aria-labelledby="h-not">
             <div class="sec-hd"><h2 id="h-not">Noticias</h2><a class="more" href="https://elperuano.pe/">elperuano.pe <svg class="i" style="width:16px;height:16px"><use href="#i-ext"/></svg></a></div>
             <div class="panel bx">
@@ -786,10 +781,12 @@ footer p{margin:0 0 4px}
             <a class="tile" href="http://online.elperuano.pe/cotizadoranuncios/Inicio.aspx"><span class="ci"><svg class="i"><use href="#i-news"/></svg></span>Cotizador de avisos</a>
           </div>
 
+          <!-- Caja «Jurídica» del original, con la portada del suplemento -->
           <a class="panel supl" href="http://elperuano.pe/suplementosflipping/juridica/617/index.html">
-            <span class="eyebrow">Jurídica · N° 617</span>
+            <img src="img/juridica-617.jpg" alt="Portada del suplemento Jurídica N° 617: Estabilidad jurídica" width="215" height="268" loading="lazy">
+            <span><span class="eyebrow">Jurídica · N° 617</span>
             <b>Estabilidad jurídica</b>
-            <span class="more" style="min-height:0">Leer edición <svg class="i" style="width:16px;height:16px"><use href="#i-ext"/></svg></span>
+            <span class="more" style="min-height:0">Leer edición <svg class="i" style="width:16px;height:16px"><use href="#i-ext"/></svg></span></span>
           </a>
         </aside>
       </div>
@@ -808,7 +805,11 @@ footer p{margin:0 0 4px}
             <input type="date" id="nDia" min="2026-11-25" max="2026-12-01" aria-label="Elegir fecha"></label>
           <button class="dn-flecha" type="button" id="dNext" aria-label="Día siguiente">›</button>
         </div>
-        <p class="n-cuenta" id="nCount" aria-live="polite"></p>
+        <div class="n-pie">
+          <p class="n-cuenta" id="nCount" aria-live="polite"></p>
+          <!-- Aparece cuando se mira otra fecha: vuelve a las normas de hoy con un toque -->
+          <button class="btn btn-sec btn-sm hoybtn" type="button" id="nHoyBtn" hidden><svg class="i"><use href="#i-cal"/></svg>Normas de hoy</button>
+        </div>
       </div>
       <!-- Varios días: rango «Desde / Hasta» del portal original -->
       <form class="rango" id="rango" aria-label="Rango de fechas">
@@ -1092,12 +1093,6 @@ function plegable(btn,items,mas,menos){btn.onclick=()=>{const o=btn.getAttribute
   $$(items).forEach((el,i)=>{if(i>=VISIBLES)el.hidden=!o});btn.setAttribute('aria-expanded',o);btn.querySelector('span').textContent=o?menos:mas;};}
 plegable($('#destMas'),'#p-dest li','Ver más','Ver menos');
 plegable($('#leidMas'),'#p-leid li','Ver más','Ver menos');
-/* Normas de hoy, una por fila, como en la página de Normas Legales */
-$('#hoyTxt').innerHTML=`${fechaLarga(HOYISO)} · <b>${HOY.length} normas</b>`;
-$('#levels').innerHTML=Object.entries(GRUPOS).map(([k,v])=>{const c=HOY.filter(x=>x.g===k).length;
-  return c?`<a class="chip" href="#normas" data-grupo="${k}">${v} <span class="c">${c}</span></a>`:''}).join('');
-$('#hoyList').innerHTML=HOY.slice(0,5).map(x=>fila(x,'',true)).join('');
-$('#hoyMas').querySelector('span').textContent=`Ver las ${HOY.length} normas de hoy`;
 
 /* Noticias: titulares reales de elperuano.pe; la primera destacada, 4 visibles y el resto con «Ver más» */
 const NOT=window.NOTICIAS||[], NOT_VIS=4;
@@ -1150,9 +1145,9 @@ function renderNormas(){
   $('#nDia').value=unDia?d1:'';
   $('#dPrev').disabled=!unDia||d1<=MINISO; $('#dNext').disabled=!unDia||d1>=HOYISO;
   const cuad=unDia&&d1>=MINISO&&d1<=HOYISO?` · <a href="${BUSQ}cuadernillo/NL/${d1.replace(/-/g,'')}" target="_blank" rel="noopener">Cuadernillo ↗</a>`:'';
-  const hoy=unDia&&d1===HOYISO?'':` · <button class="lnk" type="button" id="nHoy">Ir a hoy</button>`;
+  $('#nHoyBtn').hidden=unDia&&d1===HOYISO;
   const varios=$('#rango').classList.contains('open')?'':` · <button class="lnk" type="button" id="nVarios" aria-controls="rango">Varios días</button>`;
-  $('#nCount').innerHTML=`<b>${r.length}</b> norma${r.length===1?'':'s'}${nExt?` (${nExt} extraordinaria${nExt===1?'':'s'})`:''}${nf||q?' con filtros':''}${cuad}${hoy}${varios}`;
+  $('#nCount').innerHTML=`<b>${r.length}</b> norma${r.length===1?'':'s'}${nExt?` (${nExt} extraordinaria${nExt===1?'':'s'})`:''}${nf||q?' con filtros':''}${cuad}${varios}`;
   const n=$('#nNotice');
   if(d2<MINISO||d1>HOYISO||d1<MINISO){n.hidden=false;n.innerHTML=`Este prototipo contiene las normas publicadas del 25/11/2026 al 01/12/2026. <a href="https://diariooficial.elperuano.pe/Normas" target="_blank" rel="noopener">Consultar otras fechas en el portal oficial ↗</a>`;}
   else n.hidden=true;
@@ -1175,8 +1170,9 @@ $('#dNext').onclick=()=>irDia(sumarDias(rango()[0],1));
 $('#nDia').addEventListener('change',e=>irDia(e.target.value));
 /* En escritorio el calendario se abre al hacer clic en cualquier parte de la fecha */
 $('#nDia').addEventListener('click',e=>{try{e.target.showPicker()}catch(_){}});
+/* «Normas de hoy»: vuelve al día de hoy y quita la búsqueda y los filtros, para ver la edición completa */
+$('#nHoyBtn').onclick=()=>{$('#nQ').value='';$('#nEnt').value='';$('#nTipo').value='';$('#nExtra').checked=false;grupo='';irDia(HOYISO);};
 $('#nCount').addEventListener('click',e=>{
-  if(e.target.id==='nHoy') irDia(HOYISO);
   if(e.target.id==='nVarios'){$('#rango').classList.add('open');renderNormas();$('#nDesde').focus();}});
 $('#rango').onsubmit=e=>{e.preventDefault();$('#rango').classList.remove('open');aplicar();};
 $('#nMas').onclick=()=>{limite+=POR_PAG;renderNormas();};
